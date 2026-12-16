@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>B.Pharm Study Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f32;--panel2:#1b2940;--text:#eef4ff;--muted:#a9b7cc;--line:#2b3b55;--accent:#72d6b2;--blue:#8bb8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d31,#090f1b 65%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px 14px 40px}
+main{max-width:620px;margin:auto}.top{padding:12px 4px 18px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:28px;line-height:1.15;margin:8px 0}.sub{color:var(--muted);margin:0}
+.card{background:rgba(20,31,50,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 8px 25px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title{font-size:17px;font-weight:750;margin:0 0 12px}
+.pill{border:1px solid #34516a;border-radius:99px;padding:5px 10px;color:var(--accent);font-size:12px;font-weight:700}
+.progress{height:10px;background:#27364c;border-radius:99px;overflow:hidden;margin:12px 0 6px}.bar{height:100%;width:0;background:linear-gradient(90deg,#5bbd9c,#a1e9c9);border-radius:99px;transition:width .2s}
+.small{font-size:12px;color:var(--muted)}
+.subject{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0;padding-bottom:0}
+input[type=checkbox]{appearance:none;width:24px;height:24px;border:2px solid #71839d;border-radius:7px;flex:none;margin:0;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked:after{content:"✓";font-weight:900;color:#092016}
+.subject label{flex:1;cursor:pointer}.subject.done label{text-decoration:line-through;color:#90a1b9}
+.day{padding:12px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0;padding-bottom:0}.day strong{display:block;margin-bottom:5px}.day span{font-size:13px;color:var(--muted)}
+.revision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.rev{background:var(--panel2);padding:12px;border-radius:12px;text-align:center}.rev b{display:block;color:var(--blue);font-size:18px}.rev span{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{background:#243650;color:var(--text);border:1px solid #3b5270;padding:10px 13px;border-radius:11px;font-weight:700;font-size:13px}button.primary{background:var(--accent);border-color:var(--accent);color:#092016}
+.note{font-size:12px;color:var(--muted);margin:10px 2px 0}.today{color:var(--accent);font-weight:700}
+@media(min-width:500px){body{padding-top:30px}.top{padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+ <header class="top">
+  <div class="eyebrow">Your weekly system</div>
+  <h1>B.Pharm Study Tracker</h1>
+  <p class="sub">Small, consistent sessions. Understand first, revise regularly.</p>
+ </header>
+
+ <section class="card">
+  <div class="row"><h2 class="section-title" style="margin:0">Today's progress</h2><span class="pill" id="count">0 / 6 done</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="small" id="percent">0% completed · Tick subjects as you study or revise them.</div>
+  <div id="subjects"></div>
+  <div class="actions">
+   <button class="primary" id="resetDay">Reset today's checks</button>
+   <button id="resetWeek">Reset weekly checks</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">7-day subject rotation</h2>
+  <div id="schedule"></div>
+  <p class="note">Daily target: 2 focused subjects + 1 short revision. Sunday is for revision, self-test and backlog.</p>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">Revision cycle</h2>
+  <div class="revision-grid">
+   <div class="rev"><b>Day 0</b><span>Learn the topic</span></div>
+   <div class="rev"><b>Day 1</b><span>Recall without notes</span></div>
+   <div class="rev"><b>Day 3</b><span>Revise key points</span></div>
+  </div>
+  <div class="rev" style="margin-top:9px"><b>Day 7</b><span>Test yourself with questions</span></div>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">Realistic daily timetable</h2>
+  <div class="day"><strong>4:00–4:45 PM</strong><span>Lunch + rest / short nap</span></div>
+  <div class="day"><strong>4:45–5:45 PM</strong><span>Main subject 1 · Deep study</span></div>
+  <div class="day"><strong>5:45–6:30 PM</strong><span>Main subject 2 · Focused study</span></div>
+  <div class="day"><strong>7:00–9:00 PM</strong><span>Gym + travel</span></div>
+  <div class="day"><strong>9:45–10:15 PM</strong><span>Short revision / recall</span></div>
+  <div class="day"><strong>10:15–10:35 PM</strong><span>College notes / assignments</span></div>
+ </section>
+ <p class="note">Your ticks are saved in this browser on this device. They won't automatically sync to another phone or browser.</p>
+</main>
+<script>
+const subjects=["Basic Python","Chemistry","General Pharmacy","Healthcare Psychology & Communication Skills","Introduction to Pharmacognosy","HAPP"];
+const plan=[
+ ["Monday","Chemistry","HAPP","Python"],
+ ["Tuesday","General Pharmacy","Pharmacognosy","Chemistry"],
+ ["Wednesday","Healthcare Psychology","Python","HAPP"],
+ ["Thursday","Chemistry","General Pharmacy","Pharmacognosy"],
+ ["Friday","HAPP","Pharmacognosy","Healthcare Psychology"],
+ ["Saturday","General Pharmacy","Healthcare Psychology","Python"],
+ ["Sunday","Weekly revision","Self-test","Backlog"]
+];
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const weekKey=()=>{let d=new Date();let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString("en-CA")};
+let checks=JSON.parse(localStorage.getItem("bpharm-checks")||"{}");
+let weekly=JSON.parse(localStorage.getItem("bpharm-weekly")||"{}");
+function render(){
+ const key=todayKey(); const done=checks[key]||[];
+ document.getElementById("subjects").innerHTML=subjects.map((s,i)=>`<div class="subject ${done.includes(s)?"done":""}"><input type="checkbox" id="s${i}" ${done.includes(s)?"checked":""} aria-label="Mark ${s} complete"><label for="s${i}">${s}</label></div>`).join("");
+ subjects.forEach((s,i)=>document.getElementById("s"+i).addEventListener("change",e=>{
+  let a=checks[key]||[];checks[key]=e.target.checked?[...a,s]:a.filter(x=>x!==s);save();render();
+ }));
+ document.getElementById("count").textContent=`${done.length} / 6 done`;
+ document.getElementById("percent").textContent=`${Math.round(done.length/6*100)}% completed · Tick subjects as you study or revise them.`;
+ document.getElementById("bar").style.width=(done.length/6*100)+"%";
+ document.getElementById("schedule").innerHTML=plan.map((p,i)=>`<div class="day"><strong class="${new Date().getDay()===(i+1)%7?"today":""}">${p[0]} ${new Date().getDay()===(i+1)%7?"· TODAY":""}</strong><span>Main 1: ${p[1]} · Main 2: ${p[2]} · Revision: ${p[3]}</span></div>`).join("");
+}
+function save(){localStorage.setItem("bpharm-checks",JSON.stringify(checks));localStorage.setItem("bpharm-weekly",JSON.stringify(weekly))}
+document.getElementById("resetDay").onclick=()=>{checks[todayKey()]=[];save();render()};
+document.getElementById("resetWeek").onclick=()=>{if(confirm("Reset all saved daily checks on this device?")){checks={};save();render()}};
+render();
+</script>
+</body>
+</html>
